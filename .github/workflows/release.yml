@@ -259,7 +259,7 @@ jobs:
     outputs:
       val: ${{ steps.host.outputs.manifest }}
     permissions:
-      "attestations": "none"
+      "attestations": "write" # Required by `actions/attest` to persist the attestation.
       "contents": "none"
       "id-token": "write" # Required by `actions/attest` to mint the OIDC token necessary to request a Sigstore signing certificate.
     steps:
