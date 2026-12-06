@@ -259,9 +259,9 @@ jobs:
     outputs:
       val: ${{ steps.host.outputs.manifest }}
     permissions:
-      "attestations": "write"
-      "contents": "write"
-      "id-token": "write"
+      "attestations": "none"
+      "contents": "none"
+      "id-token": "none"
     steps:
       - uses: actions/checkout@v7
         with:
