@@ -261,7 +261,7 @@ jobs:
     permissions:
       "attestations": "none"
       "contents": "none"
-      "id-token": "none"
+      "id-token": "write" # Required by `actions/attest` to mint the OIDC token necessary to request a Sigstore signing certificate.
     steps:
       - uses: actions/checkout@v7
         with:

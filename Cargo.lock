@@ -68,7 +68,7 @@ dependencies = [
 
 [[package]]
 name = "axolotlsay"
-version = "0.2.396"
+version = "0.2.397"
 dependencies = [
  "assert_cmd",
  "clap",
