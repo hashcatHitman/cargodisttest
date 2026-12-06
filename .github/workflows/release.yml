@@ -431,8 +431,8 @@ jobs:
     needs:
       - plan
       - host
-      # - publish-homebrew-formula
-      # - publish-npm
+      - publish-homebrew-formula
+      - publish-npm
       - custom-publish-greeter
       - custom-host-greeter
     # use "always() && ..." to allow us to wait for all publish jobs while
