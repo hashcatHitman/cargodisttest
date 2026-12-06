@@ -42,7 +42,7 @@ on:
   pull_request:
   push:
     tags:
-      - "**[0-9]+.[0-9]+.[0-9]+*"
+      - '**[0-9]+.[0-9]+.[0-9]+*'
 
 jobs:
   # Run 'dist plan' (or host) to determine what tasks we need to do
@@ -260,8 +260,8 @@ jobs:
       val: ${{ steps.host.outputs.manifest }}
     permissions:
       "attestations": "write" # Required by `actions/attest` to persist the attestation.
-      "contents": "none"
       "id-token": "write" # Required by `actions/attest` to mint the OIDC token necessary to request a Sigstore signing certificate.
+      "contents": "write" # Required by `gh release create` to create a release.
     steps:
       - uses: actions/checkout@v7
         with:
@@ -402,8 +402,8 @@ jobs:
           merge-multiple: true
       - uses: actions/setup-node@v6
         with:
-          node-version: "20.x"
-          registry-url: "https://registry.npmjs.org"
+          node-version: '20.x'
+          registry-url: 'https://registry.npmjs.org'
       - run: |
           for release in $(echo "$PLAN" | jq --compact-output '.releases[] | select([.artifacts[] | endswith("-npm-package.tar.gz")] | any)'); do
             pkg=$(echo "$release" | jq '.artifacts[] | select(endswith("-npm-package.tar.gz"))' --raw-output)
