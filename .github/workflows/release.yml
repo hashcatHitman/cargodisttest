@@ -440,6 +440,8 @@ jobs:
     # "host" however must run to completion, no skipping allowed!
     if: ${{ always() && needs.host.result == 'success' && (needs.publish-homebrew-formula.result == 'skipped' || needs.publish-homebrew-formula.result == 'success') && (needs.publish-npm.result == 'skipped' || needs.publish-npm.result == 'success') && (needs.custom-publish-greeter.result == 'skipped' || needs.custom-publish-greeter.result == 'success') }}
     runs-on: "ubuntu-22.04"
+    permissions:
+      "contents": "read" # Required by `actions/checkout` in private repos.
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
